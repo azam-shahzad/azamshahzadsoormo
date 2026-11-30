@@ -14,28 +14,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#10161a;color:#e6eef1;font:400 14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
-#home{min-height:100vh;background:linear-gradient(180deg,#1d272d 0%,#19232a 45%,#151e23 100%);position:relative;overflow:hidden}
-#home .orb{position:absolute;left:45%;top:-320px;width:860px;height:860px;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(220,234,241,.16),rgba(111,147,165,.07) 48%,rgba(63,90,104,0) 70%);pointer-events:none}
-.wrap{position:relative;max-width:1100px;margin:0 auto;padding:40px 16px 80px}
-.brand{display:flex;align-items:center;gap:10px;color:#f1f5f7;font-size:16px;font-weight:500}
-.brand small{margin-left:6px;padding-left:12px;border-left:1px solid #38444a;color:#a9b3b8;font-size:13px}
-h1{margin:36px 0 0;font:800 clamp(32px,5vw,48px)/1.08 Manrope,sans-serif;color:#f1f5f7}
-.lead{max-width:62ch;margin:14px 0 0;font-size:17px;color:#a9b3b8}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:13px;color:#a9b3b8}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-h2{margin:44px 0 4px;font:700 22px Manrope,sans-serif;color:#f1f5f7}
-h2+p{margin:0 0 16px;color:#a9b3b8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
-.card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:12px;border:1px solid rgba(220,235,242,.16);background:rgba(62,74,82,.2);color:#e6eef1;text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}
-.card:hover{transform:translateY(-2px);border-color:rgba(255,122,61,.65);background:rgba(62,74,82,.32)}
-.card .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3a454b;font:700 13px Inter;color:#f1f5f7}
-.card b{font:700 17px Manrope,sans-serif;color:#f1f5f7}
-.card span{font-size:13.5px;color:#a9b3b8}
-.card em{margin-top:auto;padding-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#ffd3bd}
-.tip{display:flex;gap:12px;margin-top:28px;padding:14px 16px;border-radius:10px;border:1px solid rgba(111,216,236,.45);background:rgba(111,216,236,.08);font-size:14px;color:#a9b3b8}
-.tip b{color:#8fdcf2}
-.foot{margin-top:40px;font-size:12.5px;color:#8f9a9f}
 #stage{min-height:100vh}
 #fit.tablet{margin:24px auto 80px;border-radius:18px;overflow:hidden;border:1px solid #2c363b;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #screen.tablet{width:1194px;height:834px;transform-origin:0 0}
@@ -51,48 +29,9 @@ h2+p{margin:0 0 16px;color:#a9b3b8}
 </head>
 <body>
 
-<div id="home">
-<div class="orb" aria-hidden="true"></div>
-<div class="wrap">
-<div class="brand">
-<svg aria-hidden="true" width="24" height="22" viewBox="0 0 64 58" fill="none"><path d="M25.6 0C11.451 1.94296 0 14.0895 0 28.9C0 43.7105 11.451 55.857 25.6 57.8V50.1626C15.8215 48.4151 8.25255 40.5944 7.92294 32.6637H25.6V25.4051H7.92294C9.07048 16.509 16.029 9.51928 25.6 7.67408V0Z" fill="#8FE6C3"/><path d="M32.8003 0C46.9276 1.94296 58.3612 14.0895 58.3612 28.9C58.3612 34.6922 56.7888 40.0079 53.8755 44.3459L63.2003 51.7512L58.6415 57.3479L49.3289 49.9304C44.8555 54.1951 39.1143 56.9324 32.8003 57.8V50.1626C43.1002 48.183 50.6332 39.5069 50.6332 28.9C50.6332 18.2932 43.1002 9.61704 32.8003 7.67408V0Z" fill="#8FE6C3"/></svg>
-eQ Care<small>Design prototype</small>
-</div>
-<h1>eQ Care, redesigned</h1>
-<p class="lead">The wash app inside EnrouteQ, now in the eQ Commerce look. Pick a screen below and try it. The buttons work, and all names and numbers are demo data.</p>
-<div class="legend" aria-label="What the colours mean">
-<span style="--c:#8fe6c3"><i></i>Done, paid</span>
-<span style="--c:#f0834e"><i></i>Washing, in progress</span>
-<span style="--c:#f2c94c"><i></i>Waiting</span>
-<span style="--c:#ffa8a8"><i></i>Late, problem</span>
-<span style="--c:#a9b3b8"><i></i>Booked, draft</span>
-</div>
-
-<h2>Wash-bay tablet</h2>
-<p>For the people washing the vehicles. One job in four steps.</p>
-<div class="grid">
-<a class="card" href="#console-pin"><span class="n">1</span><b>Unlock with PIN</b><span>The washer types a 6-digit PIN, so every wash is saved under their name.</span><em>Open →</em></a>
-<a class="card" href="#console-queue"><span class="n">2</span><b>Pick the wash</b><span>Today’s line of vehicles, which bay is free, and what is late.</span><em>Open →</em></a>
-<a class="card" href="#console-wash"><span class="n">3</span><b>Wash in progress</b><span>A running timer, extra time with + and −, and a damage note.</span><em>Open →</em></a>
-<a class="card" href="#console-done"><span class="n">4</span><b>Wash complete</b><span>A short summary, then straight on to the next vehicle.</span><em>Open →</em></a>
-</div>
-
-<h2>Office (admin)</h2>
-<p>For the office. Menu on top, like eQ Commerce.</p>
-<div class="grid">
-<a class="card" href="#today"><b>Today</b><span>What needs you, the numbers, and who is in which bay all day.</span><em>Open →</em></a>
-<a class="card" href="#bookings"><b>Bookings</b><span>Every booking with simple filters. “New booking” is four short steps.</span><em>Open →</em></a>
-<a class="card" href="#invoices"><b>Invoices</b><span>Where each invoice is: Draft, Ready, Sent or Paid, and its Fortnox sync.</span><em>Open →</em></a>
-</div>
-
-<div class="tip"><span aria-hidden="true">i</span><div><b>Tip:</b> on the tablet, tap any 6 digits to unlock. Type <b>000000</b> to see a wrong PIN, and three wrong tries to see the lock. In the office screens, the top menu takes you between Today, Bookings and Invoices.</div></div>
-<p class="foot">Customers, Services, Reports and Settings are not designed yet. Links to them show a short note.</p>
-</div>
-</div>
-
-<div id="stage" hidden>
+<div id="stage">
 <nav id="proto" aria-label="Prototype">
-<a href="#">← All screens</a>
+<a href="#today">← Back to office</a>
 <span class="name" id="protoName"></span>
 </nav>
 <div id="fit"><div id="screen"></div></div>
@@ -188,15 +127,14 @@ dcLite.register("AdminTopbar","\n<helmet>\n<link rel=\"stylesheet\" href=\"https
 <script>
 (function(){
 const ROUTES={
-  'console-pin':{c:'Main',tablet:true,name:'Tablet · 1 Unlock with PIN'},
-  'console-queue':{c:'ConsoleQueue',tablet:true,name:'Tablet · 2 Pick the wash'},
-  'console-wash':{c:'ConsoleWash',tablet:true,name:'Tablet · 3 Wash in progress'},
-  'console-done':{c:'ConsoleDone',tablet:true,name:'Tablet · 4 Wash complete'},
+  'console-pin':{c:'Main',tablet:true,name:'Wash-bay tablet · what the washer sees. Tip: any 6 digits unlock, 000000 shows a wrong PIN.'},
+  'console-queue':{c:'ConsoleQueue',tablet:true,name:'Wash-bay tablet · what the washer sees'},
+  'console-wash':{c:'ConsoleWash',tablet:true,name:'Wash-bay tablet · what the washer sees'},
+  'console-done':{c:'ConsoleDone',tablet:true,name:'Wash-bay tablet · what the washer sees'},
   'today':{c:'Dashboard',name:'Office · Today'},
   'bookings':{c:'Bookings',name:'Office · Bookings',props:{drawerOpen:false}},
   'invoices':{c:'Invoices',name:'Office · Invoices'}
 };
-const home=document.getElementById('home'),stage=document.getElementById('stage');
 const fitEl=document.getElementById('fit'),screen=document.getElementById('screen');
 const toastEl=document.getElementById('toast');let toastT;let current=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2600)}
@@ -209,17 +147,18 @@ function fit(){
 }
 function go(){
   const key=location.hash.slice(1);const r=ROUTES[key];
-  if(!r){current=null;dcLite.unmount();stage.hidden=true;home.hidden=false;document.title='eQ Care – Design prototype';document.body.style.background='#10161a';return}
-  current=r;home.hidden=true;stage.hidden=false;
+  if(!r){location.replace('#today');return}
+  current=r;
+  document.getElementById('proto').hidden=!r.tablet;
   document.body.style.background=r.tablet?'#0c1114':'#151e23';
   document.getElementById('protoName').textContent=r.name;
-  document.title=r.name.replace(' · ',' – ')+' | eQ Care';
+  document.title=(r.tablet?'Wash-bay tablet':r.name.split(' · ')[1])+' | eQ Care';
   fit();dcLite.mount(r.c,screen,r.props);window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
   const k=a.getAttribute('href').slice(1);
-  if(k===''||ROUTES[k])return;
+  if(ROUTES[k])return;
   e.preventDefault();toast('This screen is not designed yet.');
 },true);
 window.addEventListener('hashchange',go);
