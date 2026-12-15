@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eQ command centre</title>
+<meta name="claude:search" content="A dark, glowing command-centre dashboard for a used-bus trading business. A central network shows every bus moving through Lead, Buy, Prepare and Sell, flanked by stat cards for margin, capital, stock and cash, with money-flow, play-value and grade charts and a fleet table below. Sci-fi control-room style, like a mission-control or Avengers-style KPI dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050f14;--panel:#0a1c24;--panel2:#0d2430;--line:#17404d;--ink:#e8f6f8;--mute:#8fb0b8;--cyan:#4fd8ee;--green:#46e3a1;--red:#ff6a5c;--orange:#ff8f2e;--gold:#f2c94c;--silver:#c9d6dc;--bronze:#d08a5a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(1200px 700px at 50% 18%,#0c3340 0%,var(--bg) 62%) var(--bg)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;font-weight:600;line-height:1.05}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+header.band{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;font-weight:600}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--orange);display:grid;place-items:center;color:#1a0d00;font:700 15px "Inter Tight",sans-serif}
+.brand small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.live{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:#0a1c24aa}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-weight:300;font-size:clamp(30px,4.2vw,52px);margin-top:22px;max-width:22ch}
+h1 b{font-weight:600}
+.sub{color:var(--mute);margin:10px 0 0;max-width:68ch}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:14px;margin-top:22px;align-items:stretch}
+.col{display:grid;gap:14px;align-content:stretch}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.card h3{font:500 13px Inter,sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.big{font:600 clamp(26px,2.6vw,34px)/1.1 "Inter Tight",sans-serif;margin:6px 0 2px;letter-spacing:-.01em}
+.big small{font-size:.5em;color:var(--mute);font-weight:500;margin-left:4px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.pill{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.up{color:var(--green);background:#46e3a11f}.dn{color:var(--red);background:#ff6a5c1f}.nt{color:var(--cyan);background:#4fd8ee1a}
+.mini{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:10px;gap:2px}
+.mini span{display:block;height:100%}
+.hub{padding:8px;display:flex;flex-direction:column;overflow:hidden}
+.hub svg{width:100%;height:auto;display:block;flex:1}
+.hubhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
+.hubhead h2{font-size:18px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:4px 10px 8px}
+.key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:0}
+svg text{font-family:Inter,sans-serif}
+.flowln{stroke-dasharray:3 9;animation:flow 2.4s linear infinite}
+.spin{transform-origin:300px 300px;animation:spin 60s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35}}
+.ping{animation:pulse 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.flowln,.spin,.ping{animation:none}}
+.row3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:16px;border-bottom:1px solid var(--line)}
+.wk{display:flex;gap:2px;align-items:end;height:100%;justify-content:center;position:relative}
+.wk span{width:44%;border-radius:4px 4px 0 0;min-height:2px}
+.wk em{position:absolute;font:600 12px Inter,sans-serif;font-style:normal;color:var(--ink);white-space:nowrap}
+.wks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.tot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;align-items:end}
+.tot div{font-size:13px;color:var(--mute)}
+.tot b{display:block;font:600 22px "Inter Tight",sans-serif;color:var(--ink)}
+.tot .neg b{color:var(--red)}
+.bars{display:grid;gap:14px;margin-top:16px;position:relative}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.track{height:14px;background:#ffffff0d;border-radius:99px;position:relative}
+.fill{height:100%;border-radius:99px}
+.hold{position:absolute;top:-6px;bottom:-6px;border-left:1px dashed var(--mute)}
+.bar b{font:600 15px "Inter Tight",sans-serif}
+.donut{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.ring{width:130px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mute);line-height:1.2}
+.ring b{display:block;font:600 26px "Inter Tight",sans-serif;color:var(--ink)}
+.lg{display:grid;gap:6px;font-size:14px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:var(--c)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.step{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:10px}
+.step b{font:600 26px "Inter Tight",sans-serif;display:block}
+.step small{color:var(--mute);font-size:13px;display:block}
+.gate{font-size:12px;color:var(--cyan);margin-top:6px;display:block}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th{font-weight:500;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+td{padding:10px;border-bottom:1px solid #17404d80;vertical-align:top}
+td small{display:block;color:var(--mute);font-size:13px}
+.g{display:inline-flex;gap:6px;align-items:center}
+.g::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dd{font:600 15px "Inter Tight",sans-serif}
+.act{color:var(--cyan)}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:1000px){.deck{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hub{grid-column:1/-1;order:-1}.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3>:first-child{grid-column:1/-1}}
+@media(max-width:640px){.deck,.row3,.row2{grid-template-columns:minmax(0,1fr)}.row3>:first-child{grid-column:auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">eQ</div><div>Truxco AB<small>Used-bus operations · command centre</small></div></div>
+    <div class="live"><i></i>Live, as of 22 Jul 2026 · 12 weeks</div>
+  </div>
+  <h1><b>118 072 SEK</b> margin a week, while 12 weeks of buying leave cash at <b>−14,8 MSEK</b></h1>
+  <p class="sub">17 buses are in flow and 4 more are leads. 20,6 MSEK is tied up in stock with 25,9 MSEK of expected resale behind it, so the cash gap is a timing question: it closes as the 11 buses in Prepare reach Sell.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section class="deck">
+    <div class="col" id="left"></div>
+    <div class="card hub">
+      <div class="hubhead"><h2>Fleet in orbit</h2><span class="note">Lead → Buy → Prepare → Sell · dot size = days in stock</span></div>
+      <svg id="net" viewBox="0 0 600 600" role="img" aria-label="Network of buses grouped by phase around the depot"></svg>
+      <div class="key"><span style="--c:var(--gold)">Gold</span><span style="--c:var(--silver)">Silver</span><span style="--c:var(--bronze)">Bronze</span><span style="--c:#3b6a76">Grade on page 2 of fleet list</span><span style="--c:transparent;outline:1px solid var(--cyan);border-radius:50%">Lead</span></div>
+    </div>
+    <div class="col" id="right"></div>
+  </section>
+
+  <section class="row3">
+    <div class="card">
+      <h3>Revenue and money flow <span class="note">Trailing 12 weeks, excl. VAT, MSEK</span></h3>
+      <div class="chart" id="money"></div>
+      <div class="wks" id="wks"></div>
+      <div class="tot">
+        <div><span style="color:var(--cyan)">●</span> Purchases<b>17,7 MSEK</b></div>
+        <div><span style="color:var(--green)">●</span> Sales<b>2,9 MSEK</b></div>
+        <div class="neg">Net, 12 weeks<b>−14,8 MSEK</b></div>
+        <div class="neg">Net, 6 months<b>−17,0 MSEK</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Value created per week, by play <span class="note">SEK</span></h3>
+      <p class="note" style="margin-top:6px">An upgrade has to beat Hold to be worth taking.</p>
+      <div class="bars" id="plays"></div>
+      <div class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="playcount"></div>
+    </div>
+    <div class="card">
+      <h3>Stock by grade <span class="note">Org-wide</span></h3>
+      <div class="donut">
+        <div class="ring" style="background:conic-gradient(var(--gold) 0 23.5%,#050f14 0 24%,var(--silver) 0 64.7%,#050f14 0 65.2%,var(--bronze) 0 99.5%,#050f14 0)"><div><span><b>17</b>buses</span></div></div>
+        <div class="lg"><span style="--c:var(--gold)">Gold · 4</span><span style="--c:var(--silver)">Silver · 7</span><span style="--c:var(--bronze)">Bronze · 6</span><span style="--c:#3b6a76">Ungraded · 0</span></div>
+      </div>
+      <h3 style="margin-top:18px">Velocity, at-depot fleet</h3>
+      <div class="mini" style="height:12px"><span style="width:56%;background:var(--green)"></span><span style="width:44%;background:var(--orange)"></span></div>
+      <div class="lg" style="margin-top:10px"><span style="--c:var(--green)">Fresh, under 30 days · 9 · 10,3 MSEK</span><span style="--c:var(--orange)">Aging, 30 to 90 days · 7 · 8,7 MSEK</span><span style="--c:var(--red)">Stalled, over 90 days · 0</span></div>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="card">
+      <h3>Bus flow <span class="note">17 buses + 4 leads</span></h3>
+      <div class="steps" id="flow"></div>
+    </div>
+    <div class="card">
+      <h3>Cash gates <span class="note">2 need action</span></h3>
+      <div class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="step"><b>1</b><small>Awaiting proforma</small></div>
+        <div class="step"><b>1</b><small>Awaiting payment</small><span class="gate">Invoiced, not yet paid</span></div>
+        <div class="step" style="border-color:var(--orange)"><b style="color:var(--orange)">2</b><small>Ready but unpaid</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h3>The fleet <span class="note">Longest in stock first · showing 10 of 17</span></h3>
+    <table class="stack"><thead><tr><th>Bus</th><th>Grade</th><th>Phase</th><th>Step</th><th>Status</th><th>Days</th><th>Next action</th></tr></thead><tbody id="fleet"></tbody></table>
+  </section>
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">All figures come from the eQ Business Orbit overview (V5), live as of 22 Jul 2026. The source page shows 10 of its 17 buses in the fleet list; the other 7 appear here as unlabelled dots.</div></footer>
+
+<script>
+{
+const grade={Gold:'var(--gold)',Silver:'var(--silver)',Bronze:'var(--bronze)'};
+const fleet=[
+ ['HNS204','Volvo 9900','Silver','Sell','G4','24/25','Listed',52,'Close the sale'],
+ ['DLM405','Setra S515 HD','Gold','Sell','G4','22/25','Listed',46,'Publish to Blocket'],
+ ['GBX330','Setra S516 HD','Gold','Sell','G4','21/25','Listed',40,'Publish to Blocket'],
+ ['PVK742','Setra S515 HD','Silver','Sell','G4','23/25','Listed',40,'Publish to Blocket'],
+ ['PKW653',"MAN Lion’s Regio",'Bronze','Prepare','G2','14/25','In prep',34,'G2 verdict due'],
+ ['TRP512',"MAN Lion’s Coach",'Silver','Prepare','G2','16/25','In prep',33,'G2 verdict due · Oskar Workshop'],
+ ['RSN918','Scania Interlink HD','Silver','Sell','G4','19/25','In prep',30,'Create listing'],
+ ['JKD662','Scania OmniExpress 320','Bronze','Prepare','G2','14/25','In prep',21,'G2 verdict due'],
+ ['KXB118','Iveco Crossway LE','Bronze','Prepare','G2','16/25','In prep',18,'G2 verdict due · Oskar Workshop'],
+ ['LWC481','Volvo 9700 HD','Bronze','Prepare','G2','14/25','In prep',16,'G2 verdict due']
+];
+const card=(t,v,u,pill,cls,note,mini)=>`<div class="card"><h3>${t}${pill?`<span class="pill ${cls}">${pill}</span>`:''}</h3><div class="big">${v}<small>${u}</small></div><p class="note">${note}</p>${mini||''}</div>`;
+const mini=a=>`<div class="mini">${a.map(([w,c])=>`<span style="width:${w}%;background:${c}"></span>`).join('')}</div>`;
+document.getElementById('left').innerHTML=[
+ card('Margin per week','118 072','SEK','North-star','nt','Average per week of tied-up capital'),
+ card('Capital tied up','20,6','MSEK','','','Purchase price excl. VAT of every bus not yet closed'),
+ card('Pipeline value','25,9','MSEK','+5,3 vs capital','up','Expected resale in flight',mini([[79.5,'var(--cyan)'],[20.5,'var(--green)']])),
+ card('Net money, 12 weeks','−14,8','MSEK','Cash out','dn','Purchases 17,7 · sales 2,9',mini([[86,'var(--cyan)'],[14,'var(--green)']]))
+].join('');
+document.getElementById('right').innerHTML=[
+ card('Buses in flow','17','+ 4 leads','','','Buy 1 · Prepare 11 · Sell 5',mini([[6,'var(--cyan)'],[65,'#2fa9bf'],[29,'var(--green)']])),
+ card('Slow capital','8,7','MSEK','7 buses','dn','30 days or more at depot; stall threshold 90 days',mini([[56,'var(--green)'],[44,'var(--orange)']])),
+ card('Upgrades in flight','7','of 17','','','6 up one band · 1 up two bands · 10 on Hold',mini([[59,'#ffffff22'],[35,'var(--green)'],[6,'var(--cyan)']])),
+ card('Cash gates','2','ready, unpaid','Action','dn','1 awaiting proforma · 1 awaiting payment')
+].join('');
+
+/* money flow */
+const wk=['W19','W20','W21','W22','W23','W24','W25','W26','W27','W28','W29','W30'];
+const buy=[2.8,4.1,4.0,4.4,0,1.2,0,1.2,0,0,0,0], sell=[0,0,0,0,0,0,0,0,0,0,2.9,0];
+const f=n=>n.toFixed(1).replace('.',',');
+document.getElementById('money').innerHTML=wk.map((w,i)=>{const v=Math.max(buy[i],sell[i]);return `<div class="wk"><span style="height:${buy[i]/4.6*100}%;background:var(--cyan)"></span><span style="height:${sell[i]/4.6*100}%;background:var(--green)"></span>${v?`<em style="bottom:calc(${v/4.6*100}% + 4px)">${f(v)}</em>`:''}</div>`}).join('');
+document.getElementById('wks').innerHTML=wk.map(w=>`<span>${w}</span>`).join('');
+
+/* plays */
+const plays=[['Hold',56356,'var(--cyan)'],['Upgrade one band',189491,'var(--green)'],['Upgrade two bands',245000,'var(--green)']];
+const sek=n=>n.toLocaleString('sv-SE');
+document.getElementById('plays').innerHTML=plays.map(([n,v,c],i)=>`<div class="bar"><span>${n}</span><div class="track"><div class="fill" style="width:${v/248000*100}%;background:${c}"></div>${i?`<div class="hold" style="left:${56356/248000*100}%"></div>`:''}</div><b>${sek(v)}</b></div>`).join('');
+document.getElementById('playcount').innerHTML=[['10','on Hold'],['6','up one band'],['1','up two bands']].map(([a,b])=>`<div class="step"><b>${a}</b><small>${b}</small></div>`).join('');
+
+/* flow steps */
+document.getElementById('flow').innerHTML=[['Lead',4,'Open 17/24'],['Buy',1,'Gate G1 · 17/17'],['Prepare',11,'Gate G2 · 7/16'],['Sell',5,'Gate G4 · 4/5']].map(([n,v,g])=>`<div class="step"><small>${n}</small><b>${v}</b><span class="gate">${g}</span></div>`).join('');
+
+/* fleet table */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('fleet').innerHTML=fleet.map(r=>`<tr><td><b>${esc(r[0])}</b><small>${esc(r[1])}</small></td><td><span class="g" style="--c:${grade[r[2]]}">${r[2]}</span></td><td>${r[3]} · ${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td class="dd" style="color:${r[7]>=30?'var(--orange)':'var(--green)'}">${r[7]}</td><td class="act">${esc(r[8])}</td></tr>`).join('');
+
+/* network */
+const C=300, svg=document.getElementById('net');
+const ph=[
+ {n:'Lead',a:-135,c:'var(--cyan)',k:4},
+ {n:'Buy',a:-45,c:'var(--cyan)',k:1},
+ {n:'Prepare',a:45,c:'#2fa9bf',k:11},
+ {n:'Sell',a:135,c:'var(--green)',k:5}
+];
+const P=(a,r)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
+let s=`<defs><radialGradient id="gl" cx="45%" cy="40%"><stop offset="0" stop-color="#1a6676"/><stop offset=".7" stop-color="#0a2a34"/><stop offset="1" stop-color="#06161c"/></radialGradient><radialGradient id="halo"><stop offset=".55" stop-color="#4fd8ee" stop-opacity=".18"/><stop offset="1" stop-color="#4fd8ee" stop-opacity="0"/></radialGradient></defs>`;
+s+=`<circle cx="300" cy="300" r="150" fill="url(#halo)"/>`;
+[250,205].forEach((r,i)=>s+=`<circle cx="300" cy="300" r="${r}" fill="none" stroke="#17404d" stroke-width="1" ${i?'stroke-dasharray="2 6"':''}/>`);
+s+=`<g class="spin"><circle cx="300" cy="300" r="122" fill="none" stroke="#4fd8ee" stroke-opacity=".35" stroke-dasharray="40 14 4 14"/></g>`;
+s+=`<circle cx="300" cy="300" r="100" fill="url(#gl)" stroke="#4fd8ee" stroke-opacity=".5"/>`;
+[30,60,85].forEach(r=>s+=`<ellipse cx="300" cy="300" rx="${r}" ry="100" fill="none" stroke="#4fd8ee" stroke-opacity=".16"/>`);
+[-60,-30,0,30,60].forEach(y=>{const w=Math.sqrt(100**2-y**2);s+=`<line x1="${300-w}" x2="${300+w}" y1="${300+y}" y2="${300+y}" stroke="#4fd8ee" stroke-opacity=".14"/>`});
+/* phase-to-phase arcs */
+for(let i=0;i<3;i++){const [x1,y1]=P(ph[i].a,205),[x2,y2]=P(ph[i+1].a,205),[cx,cy]=P((ph[i].a+ph[i+1].a)/2,300);s+=`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#4fd8ee" stroke-opacity=".7" stroke-width="1.6" class="flowln"/>`}
+/* nodes */
+const known={Sell:fleet.filter(r=>r[3]=='Sell'),Prepare:fleet.filter(r=>r[3]=='Prepare')};
+let labels='';
+ph.forEach(p=>{
+ const [ax,ay]=P(p.a,205);
+ const items=[];
+ for(let j=0;j<p.k;j++){const r=(known[p.n]||[])[j];items.push(r||null)}
+ items.forEach((r,j)=>{
+  const spread=p.k>1?(j/(p.k-1)-.5):0, ang=p.a+spread*(p.k>6?78:52), rad=p.k>6?(j%2?230:182):205;
+  const [x,y]=P(ang,rad);
+  const [sx,sy]=P(ang,100);
+  const col=p.n=='Lead'?'none':r?grade[r[2]]:'#3b6a76';
+  const sz=r?4+r[7]/7:5;
+  s+=`<path d="M${sx} ${sy}Q${(sx+x)/2+(C-ax)*.08} ${(sy+y)/2+(C-ay)*.08} ${x} ${y}" fill="none" stroke="${p.c}" stroke-opacity=".28" stroke-width="1"/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="${sz}" fill="${col}" stroke="${p.n=='Lead'?'#4fd8ee':'#050f14'}" stroke-width="${p.n=='Lead'?1.4:1}"${r&&r[7]>=40?' class="ping"':''}><title>${r?`${r[0]} · ${r[1]} · ${r[2]} · ${r[7]} days`:p.n}</title></circle>`;
+  if(r&&r[7]>=40) labels+=`<text x="${x+(x>C?sz+4:-sz-4)}" y="${y+4}" fill="#e8f6f8" font-size="11" text-anchor="${x>C?'start':'end'}">${r[0]} · ${r[7]}d</text>`;
+ });
+ const [lx,ly]=P(p.a,290);
+ s+=`<text x="${lx}" y="${ly-6}" text-anchor="middle" fill="${p.c}" font-size="13" font-weight="600">${p.n}</text><text x="${lx}" y="${ly+16}" text-anchor="middle" fill="#e8f6f8" font-size="22" font-family="Inter Tight" font-weight="600">${p.k}</text>`;
+});
+s+=labels;
+s+=`<text x="300" y="286" text-anchor="middle" fill="#8fb0b8" font-size="12">Margin per week</text><text x="300" y="318" text-anchor="middle" fill="#e8f6f8" font-size="32" font-family="Inter Tight" font-weight="600">118K</text><text x="300" y="338" text-anchor="middle" fill="#8fb0b8" font-size="12">SEK</text>`;
+svg.innerHTML=s;
+}
+</script>
+</body>
+</html>
